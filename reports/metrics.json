@@ -1,0 +1,251 @@
+{
+    "dataset": {
+        "total_samples": 600,
+        "training_samples": 330,
+        "testing_samples": 270,
+        "feature_count": 17,
+        "samples_by_generator": {
+            "secure_reference": 100,
+            "weak_seed": 100,
+            "biased": 100,
+            "correlated": 100,
+            "repeating": 100,
+            "reduced_space": 100
+        }
+    },
+    "random_forest": {
+        "accuracy": 0.7814814814814814,
+        "balanced_accuracy": 0.8033333333333333,
+        "macro_f1": 0.8033136646998034,
+        "classification_report": {
+            "biased": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 40.0
+            },
+            "correlated": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 40.0
+            },
+            "reduced_space": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 50.0
+            },
+            "repeating": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 40.0
+            },
+            "secure_reference": {
+                "precision": 0.4117647058823529,
+                "recall": 0.42,
+                "f1-score": 0.4158415841584158,
+                "support": 50.0
+            },
+            "weak_seed": {
+                "precision": 0.40816326530612246,
+                "recall": 0.4,
+                "f1-score": 0.40404040404040403,
+                "support": 50.0
+            },
+            "accuracy": 0.7814814814814814,
+            "macro avg": {
+                "precision": 0.8033213285314126,
+                "recall": 0.8033333333333333,
+                "f1-score": 0.8033136646998034,
+                "support": 270.0
+            },
+            "weighted avg": {
+                "precision": 0.7814681428126806,
+                "recall": 0.7814814814814814,
+                "f1-score": 0.7814596274442259,
+                "support": 270.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                40,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                40,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                50,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                40,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                21,
+                29
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                30,
+                20
+            ]
+        ],
+        "class_order": [
+            "biased",
+            "correlated",
+            "reduced_space",
+            "repeating",
+            "secure_reference",
+            "weak_seed"
+        ]
+    },
+    "isolation_forest": {
+        "accuracy": 0.8111111111111111,
+        "balanced_accuracy": 0.7990909090909091,
+        "f1": 0.8759124087591241,
+        "confusion_matrix": [
+            [
+                39,
+                11
+            ],
+            [
+                40,
+                180
+            ]
+        ],
+        "class_order": [
+            "secure_reference",
+            "defective"
+        ],
+        "detection_by_generator": {
+            "biased": {
+                "samples": 40,
+                "detected": 40,
+                "detection_rate": 1.0
+            },
+            "correlated": {
+                "samples": 40,
+                "detected": 40,
+                "detection_rate": 1.0
+            },
+            "reduced_space": {
+                "samples": 50,
+                "detected": 50,
+                "detection_rate": 1.0
+            },
+            "repeating": {
+                "samples": 40,
+                "detected": 40,
+                "detection_rate": 1.0
+            },
+            "secure_reference": {
+                "samples": 50,
+                "detected": 11,
+                "detection_rate": 0.22
+            },
+            "weak_seed": {
+                "samples": 50,
+                "detected": 10,
+                "detection_rate": 0.2
+            }
+        }
+    },
+    "top_features": [
+        {
+            "feature": "unique_byte_ratio",
+            "importance": 0.13033889091252088
+        },
+        {
+            "feature": "four_bit_repetition_ratio",
+            "importance": 0.10102452847381133
+        },
+        {
+            "feature": "byte_entropy",
+            "importance": 0.10007304329459155
+        },
+        {
+            "feature": "block_frequency_variance",
+            "importance": 0.0884311502917713
+        },
+        {
+            "feature": "monobit_statistic",
+            "importance": 0.07884836262312273
+        },
+        {
+            "feature": "longest_run",
+            "importance": 0.078133640838745
+        },
+        {
+            "feature": "lag4_correlation",
+            "importance": 0.075862991928584
+        },
+        {
+            "feature": "ones_ratio",
+            "importance": 0.06187836525635942
+        },
+        {
+            "feature": "zeros_ratio",
+            "importance": 0.06090311338067708
+        },
+        {
+            "feature": "lag1_correlation",
+            "importance": 0.05057854000638272
+        },
+        {
+            "feature": "lag2_correlation",
+            "importance": 0.043645859595427834
+        },
+        {
+            "feature": "runs_count",
+            "importance": 0.0313807186908385
+        },
+        {
+            "feature": "repeated_pair_ratio",
+            "importance": 0.031030946940094423
+        },
+        {
+            "feature": "transition_ratio",
+            "importance": 0.03072554005134299
+        },
+        {
+            "feature": "lag3_correlation",
+            "importance": 0.023187525221183565
+        },
+        {
+            "feature": "lag8_correlation",
+            "importance": 0.013956782494546642
+        },
+        {
+            "feature": "sequence_length",
+            "importance": 0.0
+        }
+    ]
+}
