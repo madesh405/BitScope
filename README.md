@@ -1,161 +1,262 @@
+
+<div align="center">
+
 # BitScope
 
-**A Learning-Assisted Laboratory for Detecting Randomness Failures and Studying Their Cryptographic Impact**
+### A Learning-Assisted Laboratory for Detecting Randomness Failures and Studying Their Cryptographic Impact
 
-BitScope is an educational and experimental project that investigates how defective random-number generation can be identified through statistical analysis and machine learning, and why randomness failures matter to cryptographic systems.
+[![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://www.python.org/)
+[![Machine Learning](https://img.shields.io/badge/ML-scikit--learn-orange)](https://scikit-learn.org/)
+[![Tests](https://img.shields.io/badge/Tests-33%20Passing-brightgreen)](#testing)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Randomness Analysis | Machine Learning | Cryptographic Experiments**
+
+</div>
+
+---
+
+## Overview
+
+BitScope is an experimental cryptography project that investigates how defective random-number generation can be identified through statistical analysis and machine learning, and why randomness failures matter to cryptographic systems.
 
 The project combines controlled randomness generation, statistical feature extraction, supervised and unsupervised learning, and isolated cryptographic demonstrations.
 
-## Research Objectives
+### Project Highlights
 
-- Generate controlled reference and defective bit sequences.
-- Extract statistical features that describe randomness patterns.
-- Train machine-learning models to identify suspicious sequences.
-- Evaluate model performance on unseen generator configurations.
-- Demonstrate selected cryptographic failure modes using disposable test keys.
-- Study model limitations, false positives and detection boundaries.
+| Component | Current implementation |
+|---|---:|
+| Dataset samples | 600 |
+| Generator categories | 6 |
+| Statistical features | 17 |
+| Random Forest accuracy | 78.15% |
+| Isolation Forest accuracy | 81.11% |
+| Automated tests | 33 passing |
+| Cryptographic demonstrations | ECDSA + RSA |
 
-## Architecture
+---
 
-BitScope is organized into four main experimental stages:
+## 1. Experimental Pipeline
 
-1. **Randomness generation:** Create secure reference sequences and controlled defective sequences.
-2. **Statistical analysis:** Extract numerical features describing bias, repetition, correlation and byte-level distributions.
-3. **Machine-learning detection:** Use supervised and unsupervised models to identify suspicious patterns.
-4. **Cryptographic demonstrations:** Reproduce selected ECDSA and RSA failure scenarios using local test keys.
+BitScope follows four main experimental stages:
 
-## Randomness Generators
+```mermaid
+flowchart TD
+    A["Controlled Randomness Generators"] --> B["Dataset Builder"]
+    B --> C["Statistical Feature Extraction"]
+    C --> D["Machine Learning"]
+    D --> E["Random Forest"]
+    D --> F["Isolation Forest"]
+    E --> G["Model Evaluation"]
+    F --> G
+    G --> H["Reports and Visualizations"]
+    I["Disposable Test Keys"] --> J["ECDSA Nonce Reuse"]
+    I --> K["RSA Shared Prime Detection"]
+```
 
-The project currently supports six generator categories:
+The ML experiments and cryptographic demonstrations are separate experiments. The classifier does not predict whether a private key has been compromised.
 
-| Generator | Purpose |
+---
+
+## 2. Dataset and Randomness Generators
+
+BitScope currently supports six generator categories.
+
+| Generator | Description |
 |---|---|
-| Secure reference | Uses Python's `secrets` module |
-| Weak seed | Reproducible sequences using Python's seeded PRNG |
-| Biased | Produces sequences with an increased probability of 1s |
-| Repeating | Generates periodic bit patterns |
+| Secure Reference | Uses Python's `secrets` module |
+| Weak Seed | Reproducible sequences using a seeded PRNG |
+| Biased | Generates sequences with an increased probability of 1s |
+| Repeating | Produces periodic bit patterns |
 | Correlated | Introduces dependence between consecutive bits |
-| Reduced space | Generates byte patterns from a restricted symbol space |
+| Reduced Space | Generates byte patterns from a restricted symbol space |
 
-The dataset contains 600 samples, with 100 samples per generator category. Each sequence contains 4,096 bits.
+**Dataset configuration:**
+- 600 total samples.
+- 100 samples per generator category.
+- 4,096 bits per sample.
+- Training and testing configurations separated to evaluate generalization.
 
-Training and testing configurations are separated to investigate generalization beyond the exact configurations used during training.
+### Dataset Distribution
 
-## Statistical Feature Extraction
+![Dataset Distribution](reports/dataset_distribution.png)
 
-The feature extraction engine currently calculates 17 numerical features:
+---
 
-- Sequence length
-- Ones and zeros ratios
-- Monobit statistic
-- Runs count
-- Transition ratio
-- Lag correlations (1, 2, 3, 4 and 8)
-- Block-frequency variance
-- Repeated-pair ratio
-- Longest run
-- Four-bit repetition ratio
-- Unique-byte ratio
-- Byte entropy
+## 3. Statistical Feature Extraction
+
+The feature extraction engine calculates 17 numerical features.
+
+| Feature Group | Extracted Features |
+|---|---|
+| Bit distribution | Ones ratio, zeros ratio, monobit statistic |
+| Bit transitions | Runs count, transition ratio |
+| Correlation | Lag-1, lag-2, lag-3, lag-4, lag-8 |
+| Repetition | Repeated-pair ratio, four-bit repetition ratio |
+| Sequence structure | Longest run, sequence length |
+| Block analysis | Block-frequency variance |
+| Byte analysis | Unique-byte ratio, byte entropy |
 
 These features describe observable statistical patterns. They are not direct measurements of cryptographic unpredictability.
 
-## Machine-Learning Models
+---
 
-### Random Forest
+## 4. Machine Learning Experiments
 
-A supervised Random Forest classifier is trained to classify the six generator categories.
+### A. Random Forest — Supervised Classification
 
-Current experiment:
+The Random Forest classifier identifies the six generator categories.
 
-| Metric | Result |
+| Evaluation Metric | Result |
 |---|---:|
-| Accuracy | 78.15% |
-| Balanced accuracy | 80.33% |
-| Macro F1-score | 80.33% |
+| Accuracy | **78.15%** |
+| Balanced Accuracy | **80.33%** |
+| Macro F1-score | **80.33%** |
 
-The classifier identifies the deliberately constructed biased, correlated, repeating and reduced-space test configurations effectively.
+#### Confusion Matrix
 
-However, distinguishing weak-seed sequences from secure reference sequences remains difficult.
+![Random Forest Confusion Matrix](reports/random_forest_confusion_matrix.png)
 
-### Isolation Forest
+The classifier identifies the deliberately constructed biased, correlated, repeating, and reduced-space configurations effectively.
 
-An unsupervised Isolation Forest is trained using only secure-reference training samples and evaluated against the test dataset.
+However, distinguishing weak-seed sequences from secure-reference sequences remains difficult.
 
-| Metric | Result |
+### B. Isolation Forest — Anomaly Detection
+
+The Isolation Forest is trained using only secure-reference training samples and evaluated against the test dataset.
+
+| Evaluation Metric | Result |
 |---|---:|
-| Accuracy | 81.11% |
-| F1-score | 87.59% |
-| Balanced accuracy | 79.91% |
+| Accuracy | **81.11%** |
+| Balanced Accuracy | **79.91%** |
+| F1-score | **87.59%** |
 
-The model detects all test samples from the deliberately constructed biased, correlated, repeating and reduced-space categories in the current experiment.
+#### Confusion Matrix
 
-It also flags some secure-reference and weak-seed samples, demonstrating that anomaly detection can produce false positives.
+![Isolation Forest Confusion Matrix](reports/isolation_forest_confusion_matrix.png)
 
-### Feature Importance
+#### Detection by Generator
 
-The most influential features in the current Random Forest experiment include:
+| Generator | Detection Rate |
+|---|---:|
+| Biased | 100% |
+| Correlated | 100% |
+| Reduced Space | 100% |
+| Repeating | 100% |
+| Secure Reference | 22% flagged |
+| Weak Seed | 20% flagged |
 
-1. Unique-byte ratio
-2. Four-bit repetition ratio
-3. Byte entropy
-4. Block-frequency variance
-5. Monobit statistic
-6. Longest run
-7. Lag-4 correlation
+The detector also flags some secure-reference samples, demonstrating the possibility of false positives.
 
-Adding byte-level features improved the Random Forest accuracy from 70.00% to 78.15% compared with the preceding 14-feature experiment.
+### C. Feature Importance
 
-## Cryptographic Impact Demonstrations
+The Random Forest feature-importance analysis identifies which features contributed most to its predictions.
 
-These experiments are separate, controlled demonstrations. They illustrate specific cryptographic failure mechanisms rather than claiming that the ML classifier predicts private-key compromise.
+![Feature Importance](reports/feature_importance.png)
 
-### 1. ECDSA Nonce Reuse
+Top features:
 
-Location: `src/crypto/ecdsa_demo.py`
+| Rank | Feature | Importance |
+|---:|---|---:|
+| 1 | Unique Byte Ratio | 0.130339 |
+| 2 | Four-bit Repetition Ratio | 0.101025 |
+| 3 | Byte Entropy | 0.100073 |
+| 4 | Block Frequency Variance | 0.088431 |
+| 5 | Monobit Statistic | 0.078848 |
+| 6 | Longest Run | 0.078134 |
+| 7 | Lag-4 Correlation | 0.075863 |
 
-ECDSA signatures depend on a per-signature nonce. Reusing the same nonce for two different messages can expose the signing private key.
+Adding byte-level features improved Random Forest accuracy from 70.00% to 78.15% compared with the preceding 14-feature experiment.
+
+---
+
+## 5. Cryptographic Impact Demonstrations
+
+These experiments demonstrate specific cryptographic failure mechanisms using disposable local test keys.
+
+### A. ECDSA Nonce Reuse
+
+**File:** `src/crypto/ecdsa_demo.py`
+
+ECDSA signatures depend on a per-signature nonce. Reusing the same nonce for different messages can expose the signing private key.
 
 The demonstration:
-
 - Generates a disposable ECDSA key.
 - Signs two different messages using the same nonce.
 - Verifies both signatures.
 - Recovers the reused nonce mathematically.
 - Recovers the private key.
-- Checks that the recovered public key matches the original.
+- Verifies that the recovered public key matches the original.
 
-### 2. RSA Shared-Prime Detection
+### B. RSA Shared-Prime Detection
 
-Location: `src/crypto/rsa_demo.py`
+**File:** `src/crypto/rsa_demo.py`
 
-RSA security relies on the difficulty of factoring the public modulus. If two RSA moduli share a prime factor, a GCD calculation can reveal that factor.
+If two RSA moduli share a prime factor, a greatest common divisor calculation can reveal that factor.
 
 The demonstration:
-
 - Generates disposable RSA test material.
 - Constructs two RSA moduli that deliberately share a prime.
-- Calculates their greatest common divisor.
+- Calculates their GCD.
 - Recovers both moduli's prime factors.
-- Reconstructs the corresponding private keys.
+- Reconstructs the private keys.
 - Verifies the reconstructed keys through encryption and decryption.
 
 **Both demonstrations use local test keys only. They are not intended for production cryptography or third-party key analysis.**
 
-## Installation
+---
 
-Requirements: Python 3.12 recommended.
+## 6. Experiment Reporting
+
+BitScope includes an automated reporting module.
+
+**Generate the reports:**
+
+```powershell
+python -m src.reporting.generate_report
+```
+
+The reporting module generates:
+
+| Output | Description |
+|---|---|
+| `dataset_distribution.png` | Dataset distribution |
+| `random_forest_confusion_matrix.png` | Random Forest evaluation |
+| `isolation_forest_confusion_matrix.png` | Isolation Forest evaluation |
+| `feature_importance.png` | Feature importance |
+| `metrics.json` | Machine-readable experiment metrics |
+| `experiment_report.md` | Complete Markdown report |
+
+All generated outputs are stored in `reports/`.
+
+---
+
+## 7. Installation
+
+**Recommended Python version:** 3.12
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/madesh405/BitScope.git
+cd BitScope
+```
 
 Create and activate a virtual environment:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-If PowerShell blocks activation:
+If PowerShell blocks environment activation:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -163,53 +264,70 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 Then activate the environment again.
 
-## Running the Project
+---
 
-### Generate the dataset
+## 8. Running the Project
+
+Run commands from the repository root.
+
+### Step 1 — Generate Dataset
 
 ```powershell
 python -m src.dataset_builder --samples-per-class 100 --bits 4096 --output data/raw/bit_sequences.csv
 ```
 
-### Extract statistical features
+### Step 2 — Extract Features
 
 ```powershell
 python -m src.analysis.analyze_dataset
 ```
 
-### Train machine-learning models
+### Step 3 — Train Models
 
 ```powershell
 python -m src.analysis.train_models
 ```
 
-### Run the ECDSA demonstration
+### Step 4 — Generate Reports
+
+```powershell
+python -m src.reporting.generate_report
+```
+
+### Step 5 — Run Cryptographic Demonstrations
 
 ```powershell
 python -m src.crypto.ecdsa_demo
-```
-
-### Run the RSA demonstration
-
-```powershell
 python -m src.crypto.rsa_demo
 ```
 
-### Run the complete test suite
+### Testing
 
 ```powershell
 python -m pytest -v
 ```
 
-The current implementation passes **30 automated tests**.
+**Current test result: 33 passed.**
 
-## Repository Structure
+---
+
+## 9. Repository Structure
 
 ```text
 BitScope/
+│
 ├── data/
 │   ├── raw/
 │   └── processed/
+│
+├── reports/
+│   ├── dataset_distribution.png
+│   ├── random_forest_confusion_matrix.png
+│   ├── isolation_forest_confusion_matrix.png
+│   ├── feature_importance.png
+│   ├── metrics.json
+│   └── experiment_report.md
+│
 ├── src/
 │   ├── generators/
 │   │   └── sources.py
@@ -220,37 +338,42 @@ BitScope/
 │   ├── crypto/
 │   │   ├── ecdsa_demo.py
 │   │   └── rsa_demo.py
+│   ├── reporting/
+│   │   └── generate_report.py
 │   └── dataset_builder.py
+│
 ├── tests/
-│   ├── test_generators.py
-│   ├── test_dataset_builder.py
-│   ├── test_features.py
-│   ├── test_ecdsa_demo.py
-│   └── test_rsa_demo.py
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
 └── .gitignore
 ```
 
-## Research Limitations
+---
+
+## 10. Research Limitations
 
 - Statistical randomness does not establish cryptographic unpredictability.
-- Machine-learning predictions depend on the generators, configurations and features represented in the dataset.
+- ML performance depends on the generators, configurations, features, and sample sizes represented in the dataset.
 - The reduced-space generator is a deliberately constructed structural defect, not a model of every possible weak random-number generator.
 - Weak-seed and secure-reference sequences can be statistically difficult to distinguish.
-- Anomaly detection may flag legitimate reference sequences.
-- Cryptographic demonstrations reproduce specific failure scenarios; they do not prove that a statistical classifier can predict private-key compromise.
-- The experiments use synthetic data and disposable keys. They do not assess production secrets or third-party systems.
+- Anomaly detection can flag legitimate reference sequences.
+- Feature importance is model-specific and does not establish causation.
+- The cryptographic demonstrations reproduce specific failure scenarios; they do not prove that the classifier can predict private-key compromise.
+- Experiments use synthetic data and disposable keys, not production secrets or third-party systems.
 
-## Future Work
+---
+
+## 11. Future Work
 
 - Expand the range of controlled randomness defects.
-- Evaluate additional statistical features and machine-learning approaches.
-- Improve generalization testing across unseen configurations.
-- Develop explainable experiment reports.
-- Build an interactive dashboard for exploring results.
+- Evaluate additional statistical features and ML approaches.
+- Strengthen generalization testing across unseen configurations.
+- Extend model explainability and experiment comparisons.
+- Develop an interactive dashboard for exploring results.
+
+---
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+This project is released under the [MIT License](LICENSE).
