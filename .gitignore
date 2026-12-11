@@ -6,6 +6,11 @@ __pycache__/
 .vscode/
 data/raw/*.csv
 data/processed/*.csv
+!data/processed/features.csv
+!data/processed/features_v1.csv
+!data/processed/feature_importance.csv
+!data/processed/random_forest_results.csv
+!data/processed/isolation_forest_results.csv
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 .DS_Store

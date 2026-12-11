@@ -70,8 +70,8 @@ def extract_features(bits: str, block_size: int = 128) -> dict:
         if len(pairs) > 1 else 0.0
     )
 
-    
     lag2_correlation = calculate_lag_correlation(x, 2)
+    lag3_correlation = calculate_lag_correlation(x, 3)
     lag4_correlation = calculate_lag_correlation(x, 4)
     lag8_correlation = calculate_lag_correlation(x, 8)
 
@@ -87,7 +87,23 @@ def extract_features(bits: str, block_size: int = 128) -> dict:
         if len(four_bit_patterns) > 1 else 0.0
     )
 
-    
+    byte_count = n // 8
+    byte_values = [
+        int(bits[i:i + 8], 2)
+        for i in range(0, byte_count * 8, 8)
+    ]
+
+    if byte_count:
+        byte_frequencies = np.bincount(byte_values, minlength=256)
+        probabilities = byte_frequencies[byte_frequencies > 0] / byte_count
+        unique_byte_ratio = len(probabilities) / 256
+        byte_entropy = float(
+            -np.sum(probabilities * np.log2(probabilities))
+        )
+    else:
+        unique_byte_ratio = 0.0
+        byte_entropy = 0.0
+
     return {
         "sequence_length": n,
         "ones_ratio": ones_ratio,
@@ -100,7 +116,10 @@ def extract_features(bits: str, block_size: int = 128) -> dict:
         "repeated_pair_ratio": repeated_pair_ratio,
         "longest_run": longest_run,
         "lag2_correlation": lag2_correlation,
+        "lag3_correlation": lag3_correlation,
         "lag4_correlation": lag4_correlation,
         "lag8_correlation": lag8_correlation,
         "four_bit_repetition_ratio": four_bit_repetition_ratio,
+        "unique_byte_ratio": unique_byte_ratio,
+        "byte_entropy": byte_entropy,
     }

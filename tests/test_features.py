@@ -62,3 +62,22 @@ def test_repeating_generator_has_lag8_correlation():
     bits = generate_repeating(4096, pattern="10110010")
     result = extract_features(bits)
     assert result["lag8_correlation"] > 0.99
+
+
+def test_lag3_correlation_detects_three_bit_structure():
+    from src.generators.sources import generate_reduced_space
+
+    bits = generate_reduced_space(4096, seed=42, space_bits=3)
+    result = extract_features(bits)
+    assert result["lag3_correlation"] > 0.3
+
+
+def test_reduced_space_has_limited_unique_bytes():
+    bits = generate_reduced_space(4096, seed=42, space_bits=3)
+    result = extract_features(bits)
+    assert result["unique_byte_ratio"] <= 8 / 256
+
+
+def test_byte_entropy_is_bounded():
+    result = extract_features("01" * 512)
+    assert 0 <= result["byte_entropy"] <= 8

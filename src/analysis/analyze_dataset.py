@@ -1,5 +1,5 @@
 
-"""Extract statistical features from the BitScope dataset."""
+"""Extract statistical features while preserving experiment metadata."""
 
 import argparse
 from pathlib import Path
@@ -12,7 +12,17 @@ from src.analysis.features import extract_features
 def analyze_dataset(input_path: Path, output_path: Path) -> pd.DataFrame:
     data = pd.read_csv(input_path, dtype={"bit_sequence": str})
 
-    required = {"sample_id", "label", "bit_sequence"}
+    required = {
+        "sample_id",
+        "label",
+        "split",
+        "config_id",
+        "generator_config",
+        "seed_metadata",
+        "sequence_sha256",
+        "bit_sequence",
+    }
+
     missing = required - set(data.columns)
 
     if missing:
@@ -20,15 +30,25 @@ def analyze_dataset(input_path: Path, output_path: Path) -> pd.DataFrame:
 
     rows = []
 
+    metadata_columns = [
+        "sample_id",
+        "label",
+        "split",
+        "config_id",
+        "generator_config",
+        "seed_metadata",
+        "sequence_sha256",
+    ]
+
     for _, sample in data.iterrows():
         features = extract_features(sample["bit_sequence"])
-        rows.append({
-            "sample_id": sample["sample_id"],
-            "label": sample["label"],
-            **features,
-        })
+
+        row = {column: sample[column] for column in metadata_columns}
+        row.update(features)
+        rows.append(row)
 
     result = pd.DataFrame(rows)
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     result.to_csv(output_path, index=False)
 
@@ -37,22 +57,29 @@ def analyze_dataset(input_path: Path, output_path: Path) -> pd.DataFrame:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+
     parser.add_argument(
         "--input",
         type=Path,
         default=Path("data/raw/bit_sequences.csv"),
     )
+
     parser.add_argument(
         "--output",
         type=Path,
         default=Path("data/processed/features.csv"),
     )
+
     args = parser.parse_args()
 
     result = analyze_dataset(args.input, args.output)
 
     print(f"Analyzed {len(result)} samples")
     print(f"Saved features to {args.output}")
+
+    print("\nSamples by class and split:")
+    print(result.groupby(["label", "split"]).size().to_string())
+
     print("\nFeature averages by class:")
     print(
         result.groupby("label")

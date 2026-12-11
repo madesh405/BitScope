@@ -54,3 +54,22 @@ def test_biased_generator_rejects_invalid_probability():
 def test_repeating_generator_rejects_invalid_pattern():
     with pytest.raises(ValueError):
         generate_repeating(10, pattern="102")
+
+
+def test_reduced_space_three_bit_structure():
+    bits = generate_reduced_space(128, seed=12, space_bits=3)
+    symbols = [bits[i:i + 8] for i in range(0, len(bits), 8)]
+    assert all(symbol[:3] == symbol[3:6] for symbol in symbols)
+    assert all(symbol[:2] == symbol[6:8] for symbol in symbols)
+
+
+def test_reduced_space_three_bit_length():
+    bits = generate_reduced_space(103, seed=12, space_bits=3)
+    assert len(bits) == 103
+    assert set(bits) <= {"0", "1"}
+
+
+def test_reduced_space_three_bit_reproducibility():
+    first = generate_reduced_space(128, seed=42, space_bits=3)
+    second = generate_reduced_space(128, seed=42, space_bits=3)
+    assert first == second

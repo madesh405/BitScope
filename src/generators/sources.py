@@ -63,30 +63,28 @@ def generate_correlated(
     return "".join(bits)
 
 
-def generate_reduced_space(n: int, seed: int = 7, space_bits: int = 4) -> str:
-    """Generate 8-bit symbols from a restricted 2**space_bits alphabet.
 
-    Each symbol repeats its randomly generated bits to fill 8 output bits.
-    For example, space_bits=4 maps 4 random bits to 8 output bits by
-    repeating the 4-bit pattern. This deliberately introduces structure.
-    """
+def generate_reduced_space(n: int, seed: int = 7, space_bits: int = 4) -> str:
+    """Generate 8-bit symbols from a restricted 2**space_bits alphabet."""
     _check_length(n)
-    if space_bits not in (1, 2, 4, 8):
-        raise ValueError("space_bits must be one of 1, 2, 4 or 8")
+    if space_bits not in (1, 2, 3, 4, 8):
+        raise ValueError("space_bits must be one of 1, 2, 3, 4 or 8")
 
     rng = random.Random(seed)
-    repeat_count = 8 // space_bits
+    repeat_count = (8 + space_bits - 1) // space_bits
     chunks = []
     remaining = n
 
     while remaining:
         value = rng.getrandbits(space_bits)
-        symbol = format(value, f"0{space_bits}b") * repeat_count
+        token = format(value, f"0{space_bits}b")
+        symbol = (token * repeat_count)[:8]
         width = min(8, remaining)
         chunks.append(symbol[:width])
         remaining -= width
 
     return "".join(chunks)
+
 
 
 GENERATORS = {
