@@ -1,0 +1,97 @@
+.stApp {
+    background: #0B0F17;
+}
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1450px;
+}
+[data-testid="stSidebar"] {
+    background: #111827;
+    border-right: 1px solid #1F2937;
+}
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #E5E7EB;
+}
+h1, h2, h3 {
+    color: #F3F4F6;
+    letter-spacing: -0.03em;
+}
+p, li {
+    color: #CBD5E1;
+}
+.metric-card {
+    background: #111827;
+    border: 1px solid #1F2937;
+    border-radius: 12px;
+    padding: 18px 20px;
+    min-height: 125px;
+}
+.metric-label {
+    color: #94A3B8;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.metric-value {
+    color: #F8FAFC;
+    font-size: 2rem;
+    font-weight: 750;
+    margin-top: 8px;
+    line-height: 1.2;
+}
+.metric-caption {
+    color: #94A3B8;
+    font-size: 0.8rem;
+    margin-top: 7px;
+}
+.section-card {
+    background: #111827;
+    border: 1px solid #1F2937;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 14px;
+}
+.section-kicker {
+    color: #38BDF8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.status-good {
+    color: #10B981;
+    font-weight: 650;
+}
+.status-warn {
+    color: #F59E0B;
+    font-weight: 650;
+}
+.disclaimer {
+    background: #1F2937;
+    border-left: 4px solid #F59E0B;
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: #CBD5E1;
+    font-size: 0.88rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+div[data-testid="stMetric"] {
+    background: #111827;
+    border: 1px solid #1F2937;
+    border-radius: 12px;
+    padding: 16px;
+}
+div[data-testid="stMetricLabel"] {
+    color: #94A3B8;
+}
+div[data-testid="stMetricValue"] {
+    color: #F8FAFC;
+}
+.stButton button {
+    border-radius: 8px;
+}

@@ -1,30 +1,34 @@
-
 <div align="center">
 
-# BitScope
+# 🔬 BitScope
 
-### A Learning-Assisted Laboratory for Detecting Randomness Failures and Studying Their Cryptographic Impact
+### Learning-Assisted Cryptographic Randomness Analysis Laboratory
+
+**Investigating randomness defects through statistical analysis, machine learning, and cryptographic experiments.**
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://www.python.org/)
-[![Machine Learning](https://img.shields.io/badge/ML-scikit--learn-orange)](https://scikit-learn.org/)
+[![ML](https://img.shields.io/badge/Machine%20Learning-scikit--learn-orange)](https://scikit-learn.org/)
+[![Dashboard](https://img.shields.io/badge/Interactive%20Dashboard-Streamlit-FF4B4B?logo=streamlit)](https://streamlit.io/)
 [![Tests](https://img.shields.io/badge/Tests-33%20Passing-brightgreen)](#testing)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Randomness Analysis | Machine Learning | Cryptographic Experiments**
+**Statistical Analysis · Machine Learning · Cryptographic Impact**
 
 </div>
 
 ---
 
-## Overview
+## 🧭 Overview
 
-BitScope is an experimental cryptography project that investigates how defective random-number generation can be identified through statistical analysis and machine learning, and why randomness failures matter to cryptographic systems.
+BitScope is an experimental cryptography and machine learning project that studies how defective randomness patterns can be identified through statistical feature extraction and machine learning, and how certain randomness failures can affect cryptographic systems.
 
-The project combines controlled randomness generation, statistical feature extraction, supervised and unsupervised learning, and isolated cryptographic demonstrations.
+It combines controlled randomness generators, a feature extraction pipeline, supervised and unsupervised learning, and isolated RSA and ECDSA vulnerability demonstrations.
 
-### Project Highlights
+The project also includes an interactive Streamlit dashboard for exploring datasets, evaluating models, analyzing custom binary sequences, and running cryptographic experiments.
 
-| Component | Current implementation |
+## ⚡ Project at a Glance
+
+| Component | Implementation |
 |---|---:|
 | Dataset samples | 600 |
 | Generator categories | 6 |
@@ -32,50 +36,125 @@ The project combines controlled randomness generation, statistical feature extra
 | Random Forest accuracy | 78.15% |
 | Isolation Forest accuracy | 81.11% |
 | Automated tests | 33 passing |
-| Cryptographic demonstrations | ECDSA + RSA |
+| ML approaches | Supervised + Unsupervised |
+| Cryptographic experiments | RSA + ECDSA |
+| Interactive dashboard | 6 modules |
 
 ---
 
-## 1. Experimental Pipeline
+## 🖥️ Interactive Dashboard
 
-BitScope follows four main experimental stages:
+BitScope includes a multi-module dashboard built with **Streamlit and Plotly**.
+
+The dashboard provides an interactive interface for exploring the complete experimental pipeline.
+
+| Dashboard module | Functionality |
+|---|---|
+| Lab Overview | Project summary, dataset statistics, and key findings |
+| Dataset & Features | Generator distribution, feature exploration, and raw records |
+| ML Evaluation | Model metrics, confusion matrices, and feature importance |
+| Live Sequence Analyzer | Generate or enter binary sequences and examine predictions |
+| Cryptographic Impact Lab | Run RSA shared-prime and ECDSA nonce-reuse experiments |
+| Reports & Verification | Visual reports, experiment metrics, and downloadable results |
+
+### Dashboard Preview
+
+**01 — Lab Overview**
+
+![BitScope Lab Overview](docs/screenshots/overview.png)
+
+**02 — Dataset & Feature Explorer**
+
+![Dataset Explorer](docs/screenshots/dataset-explorer.png)
+
+**03 — Live Sequence Analyzer**
+
+![Live Sequence Analyzer](docs/screenshots/live-analyzer.png)
+
+**04 — Cryptographic Impact Lab**
+
+![Cryptographic Impact Lab](docs/screenshots/crypto-lab.png)
+
+### Live Sequence Analysis
+
+The analyzer supports six built-in sequence generators and custom binary input.
+
+It extracts statistical features, generates visualizations, and runs both trained models on supported 4096-bit sequences.
+
+**Analysis includes:**
+- Ones and zeros distribution
+- Runs and transitions
+- Autocorrelation
+- Byte distribution
+- Feature profile
+- Random Forest classification
+- Isolation Forest anomaly detection
+
+> Model predictions are experimental classifications, not proofs of cryptographic security.
+
+### Cryptographic Impact Laboratory
+
+Two controlled demonstrations connect randomness failures with concrete cryptographic consequences:
+
+- RSA shared-prime detection using GCD.
+- ECDSA private-key recovery under deliberately reused nonces.
+
+Both demonstrations use disposable local test keys.
+
+---
+
+## 🏗️ Experimental Architecture
 
 ```mermaid
 flowchart TD
     A["Controlled Randomness Generators"] --> B["Dataset Builder"]
     B --> C["Statistical Feature Extraction"]
-    C --> D["Machine Learning"]
-    D --> E["Random Forest"]
-    D --> F["Isolation Forest"]
-    E --> G["Model Evaluation"]
-    F --> G
-    G --> H["Reports and Visualizations"]
-    I["Disposable Test Keys"] --> J["ECDSA Nonce Reuse"]
-    I --> K["RSA Shared Prime Detection"]
+    C --> D["Processed Dataset"]
+    D --> E["Training and Testing"]
+    E --> F["Random Forest"]
+    E --> G["Isolation Forest"]
+    F --> H["Model Evaluation"]
+    G --> H
+    H --> I["Experiment Reports"]
+
+    J["Streamlit Dashboard"] --> K["Dataset Explorer"]
+    J --> L["Live Sequence Analyzer"]
+    J --> M["ML Evaluation"]
+    J --> N["Cryptographic Impact Lab"]
+    J --> O["Reports and Verification"]
+
+    L --> C
+    L --> F
+    L --> G
+
+    P["Disposable Test Keys"] --> Q["RSA Shared-Prime Experiment"]
+    P --> R["ECDSA Nonce-Reuse Experiment"]
 ```
 
-The ML experiments and cryptographic demonstrations are separate experiments. The classifier does not predict whether a private key has been compromised.
+The machine learning pipeline and cryptographic demonstrations are separate experiments. The classifier does not predict whether a private key has been compromised.
 
 ---
 
-## 2. Dataset and Randomness Generators
+## 🎲 Dataset and Randomness Generators
 
-BitScope currently supports six generator categories.
+BitScope currently uses six controlled generator categories.
 
 | Generator | Description |
 |---|---|
-| Secure Reference | Uses Python's `secrets` module |
-| Weak Seed | Reproducible sequences using a seeded PRNG |
-| Biased | Generates sequences with an increased probability of 1s |
-| Repeating | Produces periodic bit patterns |
-| Correlated | Introduces dependence between consecutive bits |
-| Reduced Space | Generates byte patterns from a restricted symbol space |
+| Secure Reference | OS-backed randomness using Python's `secrets` module |
+| Weak Seed | Reproducible sequences from a seeded pseudorandom generator |
+| Biased | Sequences generated with an increased probability of 1s |
+| Repeating | Periodic binary patterns |
+| Correlated | Sequences with dependence between consecutive bits |
+| Reduced Space | Sequences generated from a restricted symbol space |
 
-**Dataset configuration:**
-- 600 total samples.
+### Dataset Configuration
+
+- 600 samples in total.
 - 100 samples per generator category.
 - 4,096 bits per sample.
-- Training and testing configurations separated to evaluate generalization.
+- Configuration-aware training and testing separation.
+- 330 training samples and 270 testing samples.
 
 ### Dataset Distribution
 
@@ -83,11 +162,11 @@ BitScope currently supports six generator categories.
 
 ---
 
-## 3. Statistical Feature Extraction
+## 📊 Statistical Feature Extraction
 
-The feature extraction engine calculates 17 numerical features.
+The feature extraction engine calculates 17 numerical features from binary sequences.
 
-| Feature Group | Extracted Features |
+| Feature group | Features |
 |---|---|
 | Bit distribution | Ones ratio, zeros ratio, monobit statistic |
 | Bit transitions | Runs count, transition ratio |
@@ -97,38 +176,38 @@ The feature extraction engine calculates 17 numerical features.
 | Block analysis | Block-frequency variance |
 | Byte analysis | Unique-byte ratio, byte entropy |
 
-These features describe observable statistical patterns. They are not direct measurements of cryptographic unpredictability.
+These features describe observable statistical properties. They are not direct measurements of cryptographic unpredictability.
 
 ---
 
-## 4. Machine Learning Experiments
+## 🤖 Machine Learning Experiments
 
-### A. Random Forest — Supervised Classification
+### 1. Random Forest — Supervised Classification
 
 The Random Forest classifier identifies the six generator categories.
 
-| Evaluation Metric | Result |
+| Evaluation metric | Result |
 |---|---:|
 | Accuracy | **78.15%** |
-| Balanced Accuracy | **80.33%** |
+| Balanced accuracy | **80.33%** |
 | Macro F1-score | **80.33%** |
 
 #### Confusion Matrix
 
 ![Random Forest Confusion Matrix](reports/random_forest_confusion_matrix.png)
 
-The classifier identifies the deliberately constructed biased, correlated, repeating, and reduced-space configurations effectively.
+The classifier identifies the deliberately constructed biased, correlated, reduced-space, and repeating configurations effectively.
 
-However, distinguishing weak-seed sequences from secure-reference sequences remains difficult.
+Distinguishing weak-seed sequences from secure-reference sequences remains difficult.
 
-### B. Isolation Forest — Anomaly Detection
+### 2. Isolation Forest — Anomaly Detection
 
-The Isolation Forest is trained using only secure-reference training samples and evaluated against the test dataset.
+The Isolation Forest is trained using secure-reference training samples and evaluated against the test dataset.
 
-| Evaluation Metric | Result |
+| Evaluation metric | Result |
 |---|---:|
 | Accuracy | **81.11%** |
-| Balanced Accuracy | **79.91%** |
+| Balanced accuracy | **79.91%** |
 | F1-score | **87.59%** |
 
 #### Confusion Matrix
@@ -137,7 +216,7 @@ The Isolation Forest is trained using only secure-reference training samples and
 
 #### Detection by Generator
 
-| Generator | Detection Rate |
+| Generator | Detection rate |
 |---|---:|
 | Biased | 100% |
 | Correlated | 100% |
@@ -146,15 +225,13 @@ The Isolation Forest is trained using only secure-reference training samples and
 | Secure Reference | 22% flagged |
 | Weak Seed | 20% flagged |
 
-The detector also flags some secure-reference samples, demonstrating the possibility of false positives.
+The detector also flags some legitimate secure-reference samples, demonstrating the possibility of false positives.
 
-### C. Feature Importance
+### 3. Feature Importance
 
-The Random Forest feature-importance analysis identifies which features contributed most to its predictions.
+The Random Forest feature-importance analysis highlights the features that contributed most to its classification decisions.
 
 ![Feature Importance](reports/feature_importance.png)
-
-Top features:
 
 | Rank | Feature | Importance |
 |---:|---|---:|
@@ -170,53 +247,59 @@ Adding byte-level features improved Random Forest accuracy from 70.00% to 78.15%
 
 ---
 
-## 5. Cryptographic Impact Demonstrations
+## 🔐 Cryptographic Impact Demonstrations
 
-These experiments demonstrate specific cryptographic failure mechanisms using disposable local test keys.
+These experiments demonstrate how specific randomness failures can undermine cryptographic mechanisms.
 
-### A. ECDSA Nonce Reuse
+### RSA Shared-Prime Detection
 
-**File:** `src/crypto/ecdsa_demo.py`
+**Implementation:** `src/crypto/rsa_demo.py`
 
-ECDSA signatures depend on a per-signature nonce. Reusing the same nonce for different messages can expose the signing private key.
+If two RSA moduli share a prime factor, calculating their greatest common divisor can reveal that factor.
 
-The demonstration:
-- Generates a disposable ECDSA key.
-- Signs two different messages using the same nonce.
-- Verifies both signatures.
-- Recovers the reused nonce mathematically.
-- Recovers the private key.
-- Verifies that the recovered public key matches the original.
+The experiment:
 
-### B. RSA Shared-Prime Detection
+1. Generates disposable RSA test material.
+2. Constructs two RSA moduli with a deliberately shared prime.
+3. Calculates their GCD.
+4. Recovers both moduli's prime factors.
+5. Reconstructs both private keys.
+6. Verifies the reconstructed keys through encryption and decryption.
 
-**File:** `src/crypto/rsa_demo.py`
+**Verification: 6/6 checks passed.**
 
-If two RSA moduli share a prime factor, a greatest common divisor calculation can reveal that factor.
+### ECDSA Nonce Reuse
 
-The demonstration:
-- Generates disposable RSA test material.
-- Constructs two RSA moduli that deliberately share a prime.
-- Calculates their GCD.
-- Recovers both moduli's prime factors.
-- Reconstructs the private keys.
-- Verifies the reconstructed keys through encryption and decryption.
+**Implementation:** `src/crypto/ecdsa_demo.py`
 
-**Both demonstrations use local test keys only. They are not intended for production cryptography or third-party key analysis.**
+ECDSA signatures depend on a per-signature nonce. Reusing the same nonce across different messages can expose the signing private key.
+
+The experiment:
+
+1. Generates a disposable ECDSA key.
+2. Signs two different messages using the same nonce.
+3. Verifies both signatures.
+4. Recovers the reused nonce mathematically.
+5. Recovers the private key.
+6. Checks that the recovered public key matches the original.
+
+**Verification: 5/5 checks passed.**
+
+Both demonstrations use local disposable test keys. They are not intended for production cryptography or third-party key analysis.
 
 ---
 
-## 6. Experiment Reporting
+## 📁 Experiment Reporting
 
 BitScope includes an automated reporting module.
 
-**Generate the reports:**
+Run:
 
 ```powershell
 python -m src.reporting.generate_report
 ```
 
-The reporting module generates:
+Generated outputs:
 
 | Output | Description |
 |---|---|
@@ -225,13 +308,15 @@ The reporting module generates:
 | `isolation_forest_confusion_matrix.png` | Isolation Forest evaluation |
 | `feature_importance.png` | Feature importance |
 | `metrics.json` | Machine-readable experiment metrics |
-| `experiment_report.md` | Complete Markdown report |
+| `experiment_report.md` | Experiment report |
 
-All generated outputs are stored in `reports/`.
+All outputs are stored in `reports/`.
+
+The dashboard's Reports & Verification module also provides access to these results and downloads.
 
 ---
 
-## 7. Installation
+## ⚙️ Installation
 
 **Recommended Python version:** 3.12
 
@@ -249,6 +334,12 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
+If PowerShell blocks environment activation:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
 Install dependencies:
 
 ```powershell
@@ -256,45 +347,51 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-If PowerShell blocks environment activation:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-
-Then activate the environment again.
-
 ---
 
-## 8. Running the Project
+## ▶️ Running BitScope
 
-Run commands from the repository root.
+Run all commands from the repository root.
 
-### Step 1 — Generate Dataset
+### Launch the interactive dashboard
+
+```powershell
+streamlit run dashboard/app.py
+```
+
+Streamlit will provide a local URL, normally:
+
+```text
+http://localhost:8501
+```
+
+### Run the experimental pipeline
+
+**Step 1 — Generate dataset**
 
 ```powershell
 python -m src.dataset_builder --samples-per-class 100 --bits 4096 --output data/raw/bit_sequences.csv
 ```
 
-### Step 2 — Extract Features
+**Step 2 — Extract features**
 
 ```powershell
 python -m src.analysis.analyze_dataset
 ```
 
-### Step 3 — Train Models
+**Step 3 — Train models**
 
 ```powershell
 python -m src.analysis.train_models
 ```
 
-### Step 4 — Generate Reports
+**Step 4 — Generate reports**
 
 ```powershell
 python -m src.reporting.generate_report
 ```
 
-### Step 5 — Run Cryptographic Demonstrations
+**Step 5 — Run cryptographic demonstrations**
 
 ```powershell
 python -m src.crypto.ecdsa_demo
@@ -307,11 +404,11 @@ python -m src.crypto.rsa_demo
 python -m pytest -v
 ```
 
-**Current test result: 33 passed.**
+**Current verified result: 33 passed.**
 
 ---
 
-## 9. Repository Structure
+## 🗂️ Repository Structure
 
 ```text
 BitScope/
@@ -320,13 +417,21 @@ BitScope/
 │   ├── raw/
 │   └── processed/
 │
-├── reports/
-│   ├── dataset_distribution.png
-│   ├── random_forest_confusion_matrix.png
-│   ├── isolation_forest_confusion_matrix.png
-│   ├── feature_importance.png
-│   ├── metrics.json
-│   └── experiment_report.md
+├── dashboard/
+│   ├── assets/
+│   │   └── styles.css
+│   ├── services/
+│   │   ├── crypto_runner.py
+│   │   ├── data_loader.py
+│   │   └── inference.py
+│   ├── views/
+│   │   ├── overview.py
+│   │   ├── dataset_explorer.py
+│   │   ├── ml_evaluation.py
+│   │   ├── live_analyzer.py
+│   │   ├── crypto_lab.py
+│   │   └── reports_view.py
+│   └── app.py
 │
 ├── src/
 │   ├── generators/
@@ -343,6 +448,14 @@ BitScope/
 │   └── dataset_builder.py
 │
 ├── tests/
+├── reports/
+├── docs/
+│   └── screenshots/
+│       ├── overview.png
+│       ├── dataset-explorer.png
+│       ├── live-analyzer.png
+│       └── crypto-lab.png
+├── .streamlit/
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
@@ -351,7 +464,7 @@ BitScope/
 
 ---
 
-## 10. Research Limitations
+## ⚠️ Research Limitations
 
 - Statistical randomness does not establish cryptographic unpredictability.
 - ML performance depends on the generators, configurations, features, and sample sizes represented in the dataset.
@@ -359,21 +472,27 @@ BitScope/
 - Weak-seed and secure-reference sequences can be statistically difficult to distinguish.
 - Anomaly detection can flag legitimate reference sequences.
 - Feature importance is model-specific and does not establish causation.
-- The cryptographic demonstrations reproduce specific failure scenarios; they do not prove that the classifier can predict private-key compromise.
-- Experiments use synthetic data and disposable keys, not production secrets or third-party systems.
+- ML predictions do not establish whether a cryptographic private key is compromised.
+- The experiments use synthetic data and disposable keys, not production secrets or third-party systems.
 
 ---
 
-## 11. Future Work
+## 🚀 Future Work
 
 - Expand the range of controlled randomness defects.
-- Evaluate additional statistical features and ML approaches.
-- Strengthen generalization testing across unseen configurations.
-- Extend model explainability and experiment comparisons.
-- Develop an interactive dashboard for exploring results.
+- Evaluate additional statistical features and machine learning approaches.
+- Strengthen generalization testing across unseen generator configurations.
+- Explore additional anomaly detection and explainability techniques.
+- Extend cryptographic experiments to other controlled failure scenarios.
 
 ---
 
-## License
+## 📜 License
 
 This project is released under the [MIT License](LICENSE).
+
+<div align="center">
+
+**BitScope — Study the randomness. Understand the weakness. Explore the impact.**
+
+</div>
