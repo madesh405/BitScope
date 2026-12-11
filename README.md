@@ -1,10 +1,14 @@
-<div align="center">
+ <div align="center">
 
 # 🔬 BitScope
 
 ### Learning-Assisted Cryptographic Randomness Analysis Laboratory
 
 **Investigating randomness defects through statistical analysis, machine learning, and cryptographic experiments.**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20BitScope-FF4B4B?logo=streamlit)](https://bitscope-crypto.streamlit.app/)
+
+**[🚀 Launch BitScope Dashboard](https://bitscope-crypto.streamlit.app/)**
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://www.python.org/)
 [![ML](https://img.shields.io/badge/Machine%20Learning-scikit--learn-orange)](https://scikit-learn.org/)
@@ -494,5 +498,7 @@ This project is released under the [MIT License](LICENSE).
 <div align="center">
 
 **BitScope — Study the randomness. Understand the weakness. Explore the impact.**
+
+[🚀 Live Dashboard](https://bitscope-crypto.streamlit.app/) · [GitHub Repository](https://github.com/madesh405/BitScope)
 
 </div>
