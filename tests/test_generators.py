@@ -1,0 +1,49 @@
+import pytest
+
+from src.generators.sources import (
+    generate_biased,
+    generate_correlated,
+    generate_reduced_space,
+    generate_repeating,
+    generate_secure,
+    generate_weak_seed,
+)
+
+
+def test_all_generators_return_binary_strings():
+    generators = [
+        generate_secure(128),
+        generate_weak_seed(128),
+        generate_biased(128),
+        generate_repeating(128),
+        generate_correlated(128),
+        generate_reduced_space(128),
+    ]
+    assert all(len(bits) == 128 and set(bits) <= {"0", "1"} for bits in generators)
+
+
+def test_seeded_generators_are_reproducible():
+    assert generate_weak_seed(128, seed=12) == generate_weak_seed(128, seed=12)
+    assert generate_biased(128, seed=12) == generate_biased(128, seed=12)
+    assert generate_correlated(128, seed=12) == generate_correlated(128, seed=12)
+    assert generate_reduced_space(128, seed=12) == generate_reduced_space(128, seed=12)
+
+
+def test_repeating_generator_repeats_pattern():
+    assert generate_repeating(16, "10") == "10" * 8
+
+
+@pytest.mark.parametrize("n", [0, -1])
+def test_generators_reject_invalid_length(n):
+    with pytest.raises(ValueError):
+        generate_weak_seed(n)
+
+
+def test_biased_generator_rejects_invalid_probability():
+    with pytest.raises(ValueError):
+        generate_biased(10, p_one=1.5)
+
+
+def test_repeating_generator_rejects_invalid_pattern():
+    with pytest.raises(ValueError):
+        generate_repeating(10, pattern="102")
