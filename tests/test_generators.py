@@ -1,3 +1,4 @@
+
 import pytest
 
 from src.generators.sources import (
@@ -31,6 +32,12 @@ def test_seeded_generators_are_reproducible():
 
 def test_repeating_generator_repeats_pattern():
     assert generate_repeating(16, "10") == "10" * 8
+
+
+def test_reduced_space_repeats_four_bit_symbols():
+    bits = generate_reduced_space(128, seed=12, space_bits=4)
+    symbols = [bits[i:i + 8] for i in range(0, len(bits), 8)]
+    assert all(symbol[:4] == symbol[4:] for symbol in symbols)
 
 
 @pytest.mark.parametrize("n", [0, -1])

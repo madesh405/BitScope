@@ -1,3 +1,4 @@
+
 """Controlled bit-sequence generators for BitScope experiments."""
 
 import secrets
@@ -10,7 +11,7 @@ def _check_length(n: int) -> None:
 
 
 def generate_secure(n: int) -> str:
-    """Generate n reference bits using the operating system CSPRNG."""
+    """Generate reference bits using the operating system CSPRNG."""
     _check_length(n)
     out = []
     remaining = n
@@ -22,7 +23,7 @@ def generate_secure(n: int) -> str:
 
 
 def generate_weak_seed(n: int, seed: int = 7) -> str:
-    """Generate a reproducible sequence with Python's non-cryptographic PRNG."""
+    """Generate a reproducible sequence using a non-cryptographic PRNG."""
     _check_length(n)
     rng = random.Random(seed)
     return "".join(str(rng.getrandbits(1)) for _ in range(n))
@@ -48,7 +49,7 @@ def generate_repeating(n: int, pattern: str = "10110010") -> str:
 def generate_correlated(
     n: int, stay_probability: float = 0.9, seed: int = 7
 ) -> str:
-    """Generate a Markov-like sequence that tends to retain its previous bit."""
+    """Generate bits that tend to retain their previous value."""
     _check_length(n)
     if not 0.0 <= stay_probability <= 1.0:
         raise ValueError("stay_probability must be between 0 and 1")
@@ -62,23 +63,29 @@ def generate_correlated(
     return "".join(bits)
 
 
-def generate_reduced_space(n: int, seed: int = 7, space_bits: int = 8) -> str:
-    """Repeat draws from a small set of fixed-width values.
+def generate_reduced_space(n: int, seed: int = 7, space_bits: int = 4) -> str:
+    """Generate 8-bit symbols from a restricted 2**space_bits alphabet.
 
-    This intentionally models a restricted output space; it is not a
-    cryptographic generator.
+    Each symbol repeats its randomly generated bits to fill 8 output bits.
+    For example, space_bits=4 maps 4 random bits to 8 output bits by
+    repeating the 4-bit pattern. This deliberately introduces structure.
     """
     _check_length(n)
-    if not isinstance(space_bits, int) or not 1 <= space_bits <= 16:
-        raise ValueError("space_bits must be an integer from 1 to 16")
+    if space_bits not in (1, 2, 4, 8):
+        raise ValueError("space_bits must be one of 1, 2, 4 or 8")
+
     rng = random.Random(seed)
+    repeat_count = 8 // space_bits
     chunks = []
     remaining = n
+
     while remaining:
-        width = min(space_bits, remaining)
-        value = rng.randrange(1 << space_bits)
-        chunks.append(format(value, f"0{space_bits}b")[:width])
+        value = rng.getrandbits(space_bits)
+        symbol = format(value, f"0{space_bits}b") * repeat_count
+        width = min(8, remaining)
+        chunks.append(symbol[:width])
         remaining -= width
+
     return "".join(chunks)
 
 

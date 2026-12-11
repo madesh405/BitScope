@@ -1,3 +1,4 @@
+
 """Build a labelled dataset of controlled bit sequences."""
 
 import argparse
@@ -12,6 +13,7 @@ from src.generators.sources import GENERATORS
 def make_sample(label: str, index: int, bits: int) -> dict:
     generator = GENERATORS[label]
     seed = 1000 + index
+
     if label == "secure_reference":
         sequence = generator(bits)
         config = "os_csprng"
@@ -33,13 +35,14 @@ def make_sample(label: str, index: int, bits: int) -> dict:
         config = "stay_probability_0.9"
         seed_metadata = str(seed)
     elif label == "reduced_space":
-        sequence = generator(bits, seed=seed, space_bits=8)
-        config = "space_bits_8"
+        sequence = generator(bits, seed=seed, space_bits=4)
+        config = "space_bits_4"
         seed_metadata = str(seed)
     else:
         raise ValueError(f"Unknown label: {label}")
 
     digest = hashlib.sha256(sequence.encode("ascii")).hexdigest()
+
     return {
         "sample_id": f"{label}_{index:05d}",
         "label": label,
@@ -54,10 +57,12 @@ def make_sample(label: str, index: int, bits: int) -> dict:
 def build_dataset(samples_per_class: int, bits: int) -> pd.DataFrame:
     if samples_per_class <= 0 or bits <= 0:
         raise ValueError("samples_per_class and bits must be positive")
+
     rows = []
     for label in GENERATORS:
         for index in range(samples_per_class):
             rows.append(make_sample(label, index, bits))
+
     return pd.DataFrame(rows)
 
 
@@ -65,12 +70,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples-per-class", type=int, default=100)
     parser.add_argument("--bits", type=int, default=4096)
-    parser.add_argument("--output", type=Path, default=Path("data/raw/bit_sequences.csv"))
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/raw/bit_sequences.csv"),
+    )
     args = parser.parse_args()
 
     dataset = build_dataset(args.samples_per_class, args.bits)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     dataset.to_csv(args.output, index=False)
+
     print(f"Saved {len(dataset)} samples to {args.output}")
     print(dataset["label"].value_counts().sort_index().to_string())
 
